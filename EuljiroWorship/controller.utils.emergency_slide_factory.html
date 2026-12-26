@@ -273,7 +273,7 @@ for all attempted versions, returns an empty list.</p>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="controller.utils.emergency_slide_factory.EmergencySlideFactory.create_from_respo">
-<span class="sig-name descname"><span class="pre">create_from_respo</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">number</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/controller/utils/emergency_slide_factory.html#EmergencySlideFactory.create_from_respo"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#controller.utils.emergency_slide_factory.EmergencySlideFactory.create_from_respo" title="Link to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">create_from_respo</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">number</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">style</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'respo'</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/controller/utils/emergency_slide_factory.html#EmergencySlideFactory.create_from_respo"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#controller.utils.emergency_slide_factory.EmergencySlideFactory.create_from_respo" title="Link to this definition"></a></dt>
 <dd><p>Load a responsive reading (교독문) JSON by number and generate slides.</p>
 <p>The expected JSON format contains:</p>
 <ul class="simple">
@@ -286,7 +286,10 @@ for all attempted versions, returns an empty list.</p>
 line formatted in an HTML-like style (e.g., <code class="docutils literal notranslate"><span class="pre">&quot;&lt;b&gt;...&lt;/b&gt;&quot;</span></code>).</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>number</strong> (<em>int</em>) – Responsive reading number (e.g., 123).</p>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>number</strong> (<em>int</em>) – Responsive reading number (e.g., 123).</p></li>
+<li><p><strong>style</strong> (<em>str</em>)</p></li>
+</ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><p>A list of slide dictionaries (style “verse”).

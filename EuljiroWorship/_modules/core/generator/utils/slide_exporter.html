@@ -89,6 +89,7 @@
 <span class="sd">segmentation, verse splitting, and style normalization.</span>
 <span class="sd">"""</span>
 
+<span class="kn">from</span><span class="w"> </span><span class="nn">core.generator.utils.responsive_reading</span><span class="w"> </span><span class="kn">import</span> <span class="n">responsive_blocks</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">core.config</span><span class="w"> </span><span class="kn">import</span> <span class="n">constants</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">core.generator.utils.text_splitter</span><span class="w"> </span><span class="kn">import</span> <span class="n">split_by_length</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">core.generator.utils.segment_utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">segment_lyrics_for_export</span>
@@ -116,7 +117,8 @@
 
 <span class="sd">    - ``respo``</span>
 
-<span class="sd">        - Each response line is exported as an individual ``verse``-style slide.</span>
+<span class="sd">        - Adjacent leader/congregation lines share a ``verse``-style slide.</span>
+<span class="sd">        - ``respo_single`` preserves one response line per slide.</span>
 
 <span class="sd">    - ``intro`` / ``blank``</span>
 
@@ -237,15 +239,14 @@
                     <span class="p">})</span>
                 <span class="k">continue</span>
 
-            <span class="c1"># Responsive reading (each line = 1 slide)</span>
-            <span class="k">elif</span> <span class="n">style</span> <span class="o">==</span> <span class="s2">"respo"</span><span class="p">:</span>
-                <span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">headline</span><span class="o">.</span><span class="n">splitlines</span><span class="p">():</span>
-                    <span class="k">if</span> <span class="n">line</span><span class="o">.</span><span class="n">strip</span><span class="p">():</span>
-                        <span class="n">output</span><span class="o">.</span><span class="n">append</span><span class="p">({</span>
-                            <span class="s2">"style"</span><span class="p">:</span> <span class="s2">"verse"</span><span class="p">,</span>
-                            <span class="s2">"caption"</span><span class="p">:</span> <span class="n">caption</span><span class="p">,</span>
-                            <span class="s2">"headline"</span><span class="p">:</span> <span class="n">line</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
-                        <span class="p">})</span>
+            <span class="c1"># Pair only adjacent leader/congregation rows; shared readings stay alone.</span>
+            <span class="k">elif</span> <span class="n">style</span> <span class="ow">in</span> <span class="p">{</span><span class="s2">"respo"</span><span class="p">,</span> <span class="s2">"respo_single"</span><span class="p">}:</span>
+                <span class="k">for</span> <span class="n">block</span> <span class="ow">in</span> <span class="n">responsive_blocks</span><span class="p">(</span><span class="n">headline</span><span class="p">,</span> <span class="n">paired</span><span class="o">=</span><span class="n">style</span> <span class="o">==</span> <span class="s2">"respo"</span><span class="p">):</span>
+                    <span class="n">output</span><span class="o">.</span><span class="n">append</span><span class="p">({</span>
+                        <span class="s2">"style"</span><span class="p">:</span> <span class="s2">"verse"</span><span class="p">,</span>
+                        <span class="s2">"caption"</span><span class="p">:</span> <span class="n">caption</span><span class="p">,</span>
+                        <span class="s2">"headline"</span><span class="p">:</span> <span class="n">block</span><span class="p">,</span>
+                    <span class="p">})</span>
                 <span class="k">continue</span>
 
             <span class="c1"># Intro or blank</span>
